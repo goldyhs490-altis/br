@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Bhagya! 🎉</title>
+    <style>
+        :root {
+            --primary: #ff7675;
+            --secondary: #fd79a8;
+            --background: #ffeaa7;
+            --text: #2d3436;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        /* Card Container */
+        .card-container {
+            width: 90%;
+            max-width: 450px;
+            height: 600px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Pages */
+        .page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transform: translateX(100%);
+            transition: transform 0.5s ease-in-out;
+            background: white;
+        }
+
+        .page.active {
+            transform: translateX(0);
+        }
+
+        .page.previous {
+            transform: translateX(-100%);
+        }
+
+        /* Core Elements */
+        h1 {
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(253, 121, 168, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 15px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(253, 121, 168, 0.6);
+        }
+
+        /* Page 1: Cover */
+        .cover-art {
+            font-size: 5rem;
+            animation: float 3s ease-in-out infinite;
+            margin-bottom: 20px;
+        }
+
+        /* Page 2: Cake Interaction */
+        .cake {
+            position: relative;
+            width: 150px;
+            height: 120px;
+            background: #fbc531;
+            border-radius: 10px 10px 0 0;
+            margin-top: 60px;
+            box-shadow: inset 0 10px 0 #f5cd79;
+        }
+        .cake::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 20px;
+            background: #e84118;
+            top: 30px;
+            left: 0;
+        }
+        .candle {
+            position: absolute;
+            width: 12px;
+            height: 40px;
+            background: #9c88ff;
+            top: -40px;
+            left: 69px;
+            border-radius: 4px 4px 0 0;
+        }
+        .flame {
+            position: absolute;
+            width: 16px;
+            height: 24px;
+            background: #e1b12c;
+            border-radius: 50% 50% 20% 20%;
+            top: -28px;
+            left: -2px;
+            animation: flicker 0.6s infinite alternate;
+            cursor: pointer;
+        }
+        .flame.blown-out {
+            display: none;
+        }
+
+        /* Page 3: Mini Game */
+        .gift-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+            width: 100%;
+        }
+        .gift-box {
+            font-size: 2.5rem;
+            background: #f5f6fa;
+            padding: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            border: 2px dashed #dcdde1;
+        }
+        .gift-box:hover {
+            transform: scale(1.1);
+        }
+        .gift-box.opened {
+            background: #dff9fb;
+            border-color: var(--secondary);
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-2deg); background: #e1b12c; }
+            100% { transform: scale(1.1) rotate(2deg); background: #e84118; }
+        }
+
+        /* Confetti Effect */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            border-radius: 50%;
+            animation: fall 3s linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10px) rotate(0deg); top: 0; }
+            100% { transform: translateY(600px) rotate(360deg); top: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container" id="card">
+        
+        <!-- PAGE 1: COVER -->
+        <div class="page active" id="page-1">
+            <div class="cover-art">🎁</div>
+            <h1>Hey Bhagya!</h1>
+            <p>Today is a very, very special day... <br><strong>26 June 2026</strong> ✨</p>
+            <p>Someone went ahead and built a digital pocket universe just for your birthday.</p>
+            <button class="btn" onclick="nextPage(1, 2)">Open the Card ➔</button>
+        </div>
+
+        <!-- PAGE 2: THE CAKE INTERACTION -->
+        <div class="page" id="page-2">
+            <h2>Make a Wish! 🎂</h2>
+            <p>Every proper birthday celebration needs a cake. Tap or Click the flame to blow out your candle!</p>
+            
+            <div class="cake">
+                <div class="candle">
+                    <div class="flame" id="birthday-flame" onclick="blowCandle()"></div>
+                </div>
+            </div>
+
+            <button class="btn" id="cake-next-btn" style="display: none; margin-top: 40px;" onclick="nextPage(2, 3)">Continue ➔</button>
+        </div>
+
+        <!-- PAGE 3: MINI ACTIVITY GAME -->
+        <div class="page" id="page-3">
+            <h2>Find the Real Gift 🕵️‍♀️</h2>
+            <p id="game-instruction">One of these boxes holds the key to your final birthday message. Tap to open them!</p>
+            
+            <div class="gift-grid">
+                <div class="gift-box" onclick="checkGift(this, false)">🎁</div>
+                <div class="gift-box" onclick="checkGift(this, false)">🎁</div>
+                <div class="gift-box" onclick="checkGift(this, true)">🎁</div>
+                <div class="gift-box" onclick="checkGift(this, false)">🎁</div>
+                <div class="gift-box" onclick="checkGift(this, false)">🎁</div>
+                <div class="gift-box" onclick="checkGift(this, false)">🎁</div>
+            </div>
+
+            <button class="btn" id="game-next-btn" style="visibility: hidden;" onclick="nextPage(3, 4)">Read Your Letter ➔</button>
+        </div>
+
+        <!-- PAGE 4: THE FINAL LETTER -->
+        <div class="page" id="page-4">
+            <h1>Happy Birthday, Bhagya! 🥳</h1>
+            <p style="font-style: italic; color: var(--secondary);">26 June 2026</p>
+            <p style="text-align: justify; font-size: 1rem;">
+                Wishing you a wonderful year filled with smiles, immense success, and countless moments of absolute happiness. May this new chapter bring you closer to all your dreams and ambitions! 
+            </p>
+            <div style="font-size: 3rem;">🎉🍰🎈⭐</div>
+            <p style="font-weight: bold; margin-top: 15px;">Have an amazing day ahead!</p>
+        </div>
+
+    </div>
+
+    <script>
+        // Page Navigation Logic
+        function nextPage(current, next) {
+            const currentPage = document.getElementById(`page-${current}`);
+            const nextPage = document.getElementById(`page-${next}`);
+            
+            currentPage.classList.remove('active');
+            currentPage.classList.add('previous');
+            
+            nextPage.classList.add('active');
+        }
+
+        // Page 2: Blow Candle Interaction
+        function blowCandle() {
+            const flame = document.getElementById('birthday-flame');
+            flame.classList.add('blown-out');
+            
+            // Trigger Confetti
+            createConfetti();
+            
+            // Show next button
+            document.getElementById('cake-next-btn').style.display = 'block';
+        }
+
+        // Page 3: Mini Game Logic
+        let gameWon = false;
+        function checkGift(element, isCorrect) {
+            if(gameWon) return;
+
+            if(isCorrect) {
+                element.innerHTML = "🔑";
+                element.classList.add('opened');
+                document.getElementById('game-instruction').innerHTML = "<strong>You found it! 🎉</strong> The key unlocked your final letter!";
+                document.getElementById('game-next-btn').style.visibility = 'visible';
+                createConfetti();
+                gameWon = true;
+            } else {
+                element.innerHTML = "❌";
+                element.style.opacity = "0.5";
+                document.getElementById('game-instruction').innerText = "Nope! Empty box. Try another one!";
+            }
+        }
+
+        // Simple Confetti Generator
+        function createConfetti() {
+            const colors = ['#ff7675', '#fd79a8', '#ffeaa7', '#74b9ff', '#55efc4'];
+            const card = document.getElementById('card');
+            
+            for(let i=0; i<50; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                confetti.style.width = Math.random() * 8 + 5 + 'px';
+                confetti.style.height = confetti.style.width;
+                
+                card.appendChild(confetti);
+                
+                // Clean up elements
+                setTimeout(() => { confetti.remove(); }, 3000);
+            }
+        }
+    </script>
+</body>
+</html>
